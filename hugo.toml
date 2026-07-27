@@ -1,0 +1,25 @@
+baseURL = "https://apealive.net/"
+locale = "en-us"
+title = "make me: APe"
+
+[params]
+  description = "APe's blog ~ #family, #tech, #photography, #DevOps, #Cloud, #Chef, #RC planes"
+  author = "Petr Michalec"
+  avatar = "/img/profile-image.png"
+  location = "Brandýs nad Labem - Stará Boleslav, CZ"
+  googleAnalytics = "UA-71675144-1"
+  
+  # Social links for the sidebar
+  [params.social]
+    twitter = "https://twitter.com/epcim"
+    twitter_alt = "https://twitter.com/apealive_net"
+    facebook = "https://facebook.com/petr.michalec"
+    github = "https://github.com/epcim"
+    rss = "/post/index.xml"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true # Enables raw HTML rendering inside posts
+    [markup.goldmark.extensions]
+      typographer = false

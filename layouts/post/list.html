@@ -1,0 +1,86 @@
+{{ define "main" }}
+<div class="posts-entry-hub">
+    <!-- Header Title -->
+    <div class="section-title-wrapper">
+        <h2 class="section-title">Terminal: Posts & Snippets</h2>
+        <span class="section-line"></span>
+    </div>
+
+    <div class="hub-grid">
+        <!-- Articles column (Left/Main) -->
+        <div class="hub-articles-column">
+            <h3 class="column-subtitle">_prose_articles</h3>
+            <div class="posts-list">
+                {{ range .Pages }}
+                <article class="post-item">
+                    <header class="post-item-header">
+                        <div class="post-item-meta">
+                            <time class="post-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+                            {{ if .ReadingTime }}
+                            <span class="post-item-divider">&middot;</span>
+                            <span class="post-item-reading">{{ .ReadingTime }} min read</span>
+                            {{ end }}
+                        </div>
+                        <h3 class="post-item-title">
+                            <a href="{{ .RelPermalink }}">{{ if .Draft }}<span class="draft-prefix">DRAFT: </span>{{ end }}{{ .Title }}</a>
+                        </h3>
+                    </header>
+                    
+                    <div class="post-item-summary">
+                        <p>{{ .Plain | truncate 300 }} ... <a href="{{ .RelPermalink }}" class="read-more-link">read more &raquo;</a></p>
+                    </div>
+                    
+                    {{ if .Params.tags }}
+                    <footer class="post-item-footer">
+                        <div class="post-item-tags">
+                            {{ range .Params.tags }}
+                            <a href="/tags/{{ . | urlize }}" class="post-item-tag">#{{ . }}</a>
+                            {{ end }}
+                        </div>
+                    </footer>
+                    {{ end }}
+                </article>
+                {{ else }}
+                <div class="empty-feed">
+                    <p>No articles found.</p>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+
+        <!-- Snippets and Gists column (Right/Side) -->
+        <div class="hub-snippets-column">
+            <h3 class="column-subtitle">_quick_snippets_and_gists</h3>
+            
+            <div class="snippets-compact-list">
+                {{ $snippets := where .Site.RegularPages "Section" "snippets" }}
+                {{ range $snippets }}
+                <div class="snippet-compact-item">
+                    <time class="snippet-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+                    <span class="snippet-arrow">&raquo;</span>
+                    <a href="{{ .RelPermalink }}" class="snippet-title-link">{{ if .Draft }}<span class="draft-prefix">DRAFT: </span>{{ end }}{{ .Title }}</a>
+                </div>
+                {{ else }}
+                <div class="empty-feed">
+                    <p>No snippets found.</p>
+                </div>
+                {{ end }}
+            </div>
+
+            <!-- External Gists Promotion Block -->
+            <div class="external-gists-card">
+                <div class="gists-card-header">
+                    <span class="gists-icon">🐙</span>
+                    <h4 class="gists-card-title">GitHub Gist Repository</h4>
+                </div>
+                <p class="gists-card-text">
+                    For quick operational recipes, custom CLI aliases, and personal DevOps automation snippets, check out my active GitHub Gists profile.
+                </p>
+                <a href="https://github.com/epcim" target="_blank" rel="noopener noreferrer" class="gists-card-link">
+                    Explore epcim's Gists &raquo;
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

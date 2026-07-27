@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default "en-us" }}">
+<head>
+    {{ partial "head.html" . }}
+</head>
+<body class="{{ if .IsHome }}home-page{{ end }}">
+    <div class="app-container">
+        {{ partial "header.html" . }}
+        
+        <div class="main-layout container{{ if and (not .IsHome) (ne .Title "Bio") }} no-sidebar{{ end }}">
+            <main class="content-area">
+                {{ block "main" . }}{{ end }}
+            </main>
+            
+            {{ if or .IsHome (eq .Title "Bio") }}
+                {{ partial "sidebar.html" . }}
+            {{ end }}
+        </div>
+        
+        {{ partial "footer.html" . }}
+    </div>
+    
+    <script>
+        // Tech background decoration or tiny micro-animations
+        console.log("make me: APe - 2026 Technical Blog initialized");
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        }
+
+        // Sidebar Toggle Logic
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                const isCollapsed = document.documentElement.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('sidebar-collapsed', isCollapsed ? 'true' : 'false');
+            });
+        }
+    </script>
+</body>
+</html>

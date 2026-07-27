@@ -1,0 +1,44 @@
+{{ define "main" }}
+<article class="post-single">
+    <div class="post-navigation">
+        <a href="/" class="back-link">
+            <span class="arrow">&larr;</span> ~/back_to_home
+        </a>
+    </div>
+
+    <header class="post-header">
+        <div class="post-meta">
+            <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Monday, Jan 2, 2006" }}</time>
+            {{ if .ReadingTime }}
+            <span class="meta-divider">&middot;</span>
+            <span class="post-reading-time">{{ .ReadingTime }} min read</span>
+            {{ end }}
+        </div>
+        
+        <h1 class="post-title">{{ if .Draft }}<span class="draft-prefix">DRAFT: </span>{{ end }}{{ .Title }}</h1>
+        
+        {{ if .Params.tags }}
+        <div class="post-tags">
+            {{ range .Params.tags }}
+            <a href="/tags/{{ . | urlize }}" class="post-tag-pill">#{{ . }}</a>
+            {{ end }}
+        </div>
+        {{ end }}
+    </header>
+
+    <div class="post-content markdown-body">
+        {{ .Content }}
+    </div>
+
+    <footer class="post-footer">
+        <div class="share-box">
+            <span class="share-title">Share Article:</span>
+            <div class="share-buttons">
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink }}" class="share-btn facebook" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://twitter.com/intent/tweet?text={{ .Title }}&url={{ .Permalink }}" class="share-btn twitter" target="_blank" rel="noopener">Twitter / X</a>
+                <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ .Permalink }}&title={{ .Title }}" class="share-btn linkedin" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+</article>
+{{ end }}

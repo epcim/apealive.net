@@ -1,0 +1,102 @@
+{{ define "main" }}
+<div class="tags-cloud-hub">
+    <!-- Section Title -->
+    <div class="section-title-wrapper">
+        <h2 class="section-title">Terminal: Core Tech Stack & Tags</h2>
+        <span class="section-line"></span>
+    </div>
+
+    <!-- Interactive Technical Tag Cloud -->
+    <div class="cloud-container">
+        <h3 class="cloud-subtitle">_dynamic_tag_cloud</h3>
+        <div class="tags-cloud">
+            {{ range $key, $value := .Data.Terms }}
+                {{ $count := len $value.Pages }}
+                <!-- Determine size and color class based on page count -->
+                {{ $weight := "tag-sm" }}
+                {{ if gt $count 10 }}
+                    {{ $weight = "tag-xl" }}
+                {{ else if gt $count 4 }}
+                    {{ $weight = "tag-lg" }}
+                {{ else if gt $count 1 }}
+                    {{ $weight = "tag-md" }}
+                {{ end }}
+                <a href="/tags/{{ $key | urlize }}" class="cloud-tag {{ $weight }}" data-count="{{ $count }}">
+                    <span class="tag-name">#{{ $key }}</span>
+                    <span class="tag-count">{{ $count }}</span>
+                </a>
+            {{ end }}
+        </div>
+    </div>
+
+    <!-- Structured Tech Matrix (Categorized Mind Map) -->
+    <div class="tech-matrix-container">
+        <div class="section-title-wrapper">
+            <h2 class="section-title">Terminal: Structured Mind Map</h2>
+            <span class="section-line"></span>
+        </div>
+        
+        <div class="matrix-grid">
+            <!-- Group 1: GitOps & Kubernetes -->
+            <div class="matrix-card border-cyan">
+                <div class="matrix-card-header">
+                    <span class="matrix-icon">⛵</span>
+                    <h4 class="matrix-card-title">Orchestration & GitOps</h4>
+                </div>
+                <div class="matrix-tags">
+                    {{ range $key, $value := .Data.Terms }}
+                        {{ if in (slice "kubernetes" "k8s" "gitops" "kluctl" "mxc" "helm" "docker" "containers" "podman" "portainer") $key }}
+                            <a href="/tags/{{ $key | urlize }}" class="matrix-tag">#{{ $key }}</a>
+                        {{ end }}
+                    {{ end }}
+                </div>
+            </div>
+
+            <!-- Group 2: Configuration & IaC -->
+            <div class="matrix-card border-purple">
+                <div class="matrix-card-header">
+                    <span class="matrix-icon">⚙️</span>
+                    <h4 class="matrix-card-title">Configuration & IaC</h4>
+                </div>
+                <div class="matrix-tags">
+                    {{ range $key, $value := .Data.Terms }}
+                        {{ if in (slice "cue" "saltstack" "salt" "chef" "chezmoi" "ansible" "terraform" "dotfiles" "configuration") $key }}
+                            <a href="/tags/{{ $key | urlize }}" class="matrix-tag">#{{ $key }}</a>
+                        {{ end }}
+                    {{ end }}
+                </div>
+            </div>
+
+            <!-- Group 3: Core Shell & CLI Tools -->
+            <div class="matrix-card border-cyan">
+                <div class="matrix-card-header">
+                    <span class="matrix-icon">💻</span>
+                    <h4 class="matrix-card-title">Shell & CLI Tools</h4>
+                </div>
+                <div class="matrix-tags">
+                    {{ range $key, $value := .Data.Terms }}
+                        {{ if in (slice "fish" "zsh" "bash" "shell" "cli" "gopass" "neovim" "vim" "tmux" "mac" "osx" "fzf") $key }}
+                            <a href="/tags/{{ $key | urlize }}" class="matrix-tag">#{{ $key }}</a>
+                        {{ end }}
+                    {{ end }}
+                </div>
+            </div>
+
+            <!-- Group 4: Network & Hardware -->
+            <div class="matrix-card border-purple">
+                <div class="matrix-card-header">
+                    <span class="matrix-icon">🔌</span>
+                    <h4 class="matrix-card-title">Security & Infrastructure</h4>
+                </div>
+                <div class="matrix-tags">
+                    {{ range $key, $value := .Data.Terms }}
+                        {{ if in (slice "netbird" "wireguard" "security" "ssh" "ipxe" "pxe" "kickstart" "sysadmin" "network") $key }}
+                            <a href="/tags/{{ $key | urlize }}" class="matrix-tag">#{{ $key }}</a>
+                        {{ end }}
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}
