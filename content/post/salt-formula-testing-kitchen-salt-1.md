@@ -520,7 +520,7 @@ Salt-formulas uses Travis CI to run smoke and integration tests. Add
 
 **.travis.yml**
 
-``` code
+```yaml
 
 sudo: required
 services:
@@ -555,8 +555,6 @@ before_script:
 # KITCHEN TEST
 script:
   - bundle exec kitchen test -t tests/integration
-
-# vim: ft=yaml sw=2 ts=2 sts=2 tw=125
 ```
 
 </div>
@@ -573,7 +571,7 @@ At some rare cases execution of given state in the formula is not
 possible or required. For these cases set grain `noservices: True` and
 wrap corresponding code as in the example below:
 
-``` code
+```code
 
 {%- if not grains.get('noservices', False) %}
 mysql_database_{{ database_name }}:
