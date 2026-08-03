@@ -716,6 +716,105 @@ html.sidebar-collapsed .sidebar-toggle {
     margin-bottom: 14px;
 }
 
+/* Heading Anchor Links */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    position: relative;
+    scroll-margin-top: 100px;
+}
+
+.markdown-body h1:hover .heading-anchor,
+.markdown-body h2:hover .heading-anchor,
+.markdown-body h3:hover .heading-anchor,
+.markdown-body h4:hover .heading-anchor,
+.markdown-body h5:hover .heading-anchor,
+.markdown-body h6:hover .heading-anchor {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.heading-anchor {
+    color: var(--accent-cyan);
+    font-size: 0.85em;
+    margin-left: 8px;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: var(--transition-smooth);
+    display: inline-block;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.heading-anchor:hover {
+    color: var(--accent-purple);
+}
+
+/* Custom Collapsible Details styling */
+details.why-ape-details {
+    background: rgba(18, 27, 45, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin-bottom: 30px;
+    transition: var(--transition-smooth);
+}
+
+details.why-ape-details:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-glow);
+}
+
+details.why-ape-details summary {
+    cursor: pointer;
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    list-style: none; /* Hide default arrow */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Hide default arrow for Webkit */
+details.why-ape-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom indicator using a tech-styled icon */
+details.why-ape-details summary::before {
+    content: "▶";
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    transition: transform var(--transition-smooth);
+    display: inline-block;
+}
+
+details.why-ape-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+details.why-ape-details summary h2 {
+    display: inline !important;
+    font-size: 1.5rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: none !important;
+}
+
+details.why-ape-details .details-content {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+details.why-ape-details .details-content p:last-child {
+    margin-bottom: 0;
+}
+
 .markdown-body ul, .markdown-body ol {
     margin-bottom: 20px;
     padding-left: 24px;

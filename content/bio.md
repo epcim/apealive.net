@@ -5,11 +5,13 @@ draft: false
 tags: ["profile", "bio", "family", "petr"]
 ---
 
-# Why APe?
-
-APe je náš rodinný maskot a průvodce na cestách pětičlenné rodiny (Adriana, Petr, Mikuláš, Štěpán a Rozárka) z Brandýsa nad Labem - Staré Boleslavi. Volný čas nejraději naplňujeme společným sportem, rodinnými expedicemi, dobrým jídlem a kávou. V roce 2009 jsme procestovali Nový Zéland, Austrálii, Samou a Cookovy ostrovy a spíše než chlebem a solí Vás doma uvítáme sklenkou dobrého vína.
-
-Naším nejnovějším rodinným dobrodružstvím je [Stezka Českem](https://www.stezkaceskem.cz/) &mdash; v roce 2026 máme úspěšně v nohách etapy ET15 a ET16 (Novohradské hory), což znamenalo parádní túru dlouhou kolem 200 km.
+<details class="why-ape-details">
+    <summary><h2>Why APe?</h2></summary>
+    <div class="details-content">
+        <p>APe je náš rodinný maskot a průvodce na cestách pětičlenné rodiny (Adriana, Petr, Mikuláš, Štěpán a Rozárka) z Brandýsa nad Labem - Staré Boleslavi. Volný čas nejraději naplňujeme společným sportem, rodinnými expedicemi, dobrým jídlem a kávou. V roce 2009 jsme procestovali Nový Zéland, Austrálii, Samou a Cookovy ostrovy a spíše než chlebem a solí Vás doma uvítáme sklenkou dobrého vína.</p>
+        <p>Naším nejnovějším rodinným dobrodružstvím je <a href="https://www.stezkaceskem.cz/">Stezka Českem</a> &mdash; v roce 2026 máme úspěšně v nohách etapy ET15 a ET16 (Novohradské hory), což znamenalo parádní túru dlouhou kolem 200 km.</p>
+    </div>
+</details>
 
 <div class="bio-profiles-container">
     <span class="profiles-label">profiles:</span>
@@ -24,7 +26,7 @@ Naším nejnovějším rodinným dobrodružstvím je [Stezka Českem](https://ww
 
 ---
 
-# Petr Michalec (epcim)
+# Petr Michalec (epcim) {#petr}
 > **Sr Mgr, Software Development Engineering (SDC) &middot; Site Reliability Engineering / Infrastructure Operations (SRE)**  at F5
 > Prague, Czech Republic &middot; [GitHub](https://github.com/epcim) &middot; [Twitter](https://twitter.com/epcim)
 

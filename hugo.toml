@@ -23,3 +23,5 @@ title = "make me: APe"
       unsafe = true # Enables raw HTML rendering inside posts
     [markup.goldmark.extensions]
       typographer = false
+    [markup.goldmark.parser]
+      attribute = true
