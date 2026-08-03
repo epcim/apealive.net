@@ -33,7 +33,7 @@ najít v manuálu - RTFM!
 bude asi drobne lišit viz následující příklad - chce to dávat pozor na "
 a ' )
 
-``` code
+```bash
 exiftool  -overwrite_original -AllDates-=1:07 -if '$CreateDate le "2009:01:27 08:00"' *.jpg *.nef
 exiftool  -overwrite_original -AllDates+=6:53 -if '$CreateDate ge "2009:02:15 00:00"' jindra/*.jpg
 exiftool  -overwrite_original -AllDates-=1:00 -if '$CreateDate ge "2009:01:27 08:00"' \
