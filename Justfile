@@ -1,5 +1,5 @@
 # make me : APe - Technical Blog Justfile
-set shell := ["/opt/homebrew/bin/fish", "-c"]
+set shell := ["fish", "-c"]
 
 # Import Hugo and Blog modules as namespaces (requires just v1.13.0+)
 mod blog 'just/blog.just'

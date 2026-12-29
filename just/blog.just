@@ -1,5 +1,5 @@
 # Blog content management sub-justfile written in Fish Shell
-set shell := ["/opt/homebrew/bin/fish", "-c"]
+set shell := ["fish", "-c"]
 
 # Create a new Markdown article (folder-per-article Page Bundle) and paste clipboard content
 new-post title:

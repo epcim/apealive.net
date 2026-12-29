@@ -1,5 +1,5 @@
 # Hugo sub-justfile for site operations
-set shell := ["/opt/homebrew/bin/fish", "-c"]
+set shell := ["fish", "-c"]
 
 # Run the local Hugo development server with drafts enabled
 serve:
