@@ -1,11 +1,11 @@
 ---
-title: "git-cross: Vendor One Subdirectory Without Submodules"
+title: "git-cross: CRISPR Tool for Your Git Repository's DNA"
 date: 2026-12-08T10:00:00+01:00
 tags: ['git', 'tooling', 'devops']
 draft: false
 ---
 
-> **Subtitle: Real files in your tree, upstream state beside them**
+> **Subtitle: Vendor one subdirectory without submodules — real files in your tree, upstream state beside them**
 
 ---
 
@@ -29,6 +29,11 @@ repository, and keeps the upstream relationship in a separate place that you can
 update on demand. It is not a dependency manager and not a replacement for Git;
 it is a new tool for everyone who has ever pasted files out of another repo and
 lost track of them.
+
+If you like a biological metaphor: it is **CRISPR for your Git repository** —
+cut one gene (a subdirectory) out of an upstream genome, splice it into yours,
+edit it there, and still pull upstream's mutations when they land. Neither
+genome is altered where it does not have to be.
 
 ---
 
