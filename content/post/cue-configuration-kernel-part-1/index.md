@@ -1,5 +1,5 @@
 ---
-title: "CUE Configuration Kernel (Part 1/2)"
+title: "CUE Configuration Kernel (Part 1/3)"
 date: 2026-07-27T14:23:12+02:00
 tags: ['cue', 'gitops', 'kubernetes', 'configuration']
 draft: false
@@ -375,5 +375,5 @@ Because CUE compiles down to hard data files, the final rendered output contains
 ---
 
 > [!TIP]
-> In the next part of this series, we will explore how these CUE features and design patterns are integrated into the actual **MXC GitOps engine** to drive our cluster deployments!
-> **[CUE Configuration Kernel (Part 2/2)](../cue-configuration-kernel-part-2/)**
+> In the next part of this series, we will see how these CUE features and design patterns are packaged into the **MXC** compiler — as shareable application packages with defaults, flavors and tests — and then wired into a cluster.
+> **[CUE Configuration Kernel (Part 2/3)](../cue-configuration-kernel-part-2/)**
